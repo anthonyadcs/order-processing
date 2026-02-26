@@ -4,7 +4,7 @@ public class OrderItem {
     private final Long productId;
     private Integer quantity;
     private Double unitPrice;
-    private Double subtotal;
+    private Double subtotal = 0.0;
 
     public OrderItem(Long productId) {
         this.productId = productId;
@@ -14,7 +14,15 @@ public class OrderItem {
         this.productId = productId;
         this.quantity = quantity;
         this.unitPrice = unitPrice;
-        subtotal = this.unitPrice * this.quantity;
+    }
+
+    @Override
+    public String toString() {
+        return "OrderItem{" +
+                "productId=" + productId +
+                ", quantity=" + quantity +
+                ", price=" + unitPrice +
+                '}';
     }
 
     public Long getProductId() {
@@ -35,6 +43,10 @@ public class OrderItem {
 
     public void setUnitPrice(Double unitPrice) {
         this.unitPrice = unitPrice;
+    }
+
+    public void setSubtotal(){
+        subtotal += getUnitPrice() * getQuantity();
     }
 
     public Double getSubtotal(){
