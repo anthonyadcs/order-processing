@@ -11,6 +11,23 @@ public class Order {
         this.items = items;
     }
 
+    @Override
+    public String toString() {
+        StringBuilder stringBuilder = new StringBuilder("Order nº" + getId() + ": ");
+
+        for(int i = 0; i < items.size(); i++){
+            OrderItem item = items.get(i);
+
+            stringBuilder.append(String.format(" *** ITEM Nº%d: ", i + 1))
+                    .append(String.format(" Product ID = %d | ", item.getProductId()))
+                    .append(String.format("Quantity = %d | ", item.getQuantity()))
+                    .append(String.format("Unit price = %.2f ", item.getUnitPrice()))
+                    .append(" ***");
+        }
+
+        return stringBuilder.toString();
+    }
+
     public Double getTotalValue() {
         double sum = 0;
 
