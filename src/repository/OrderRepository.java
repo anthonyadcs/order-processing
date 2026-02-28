@@ -13,7 +13,7 @@ public class OrderRepository {
     public void loadFromCsv(String filePath) throws FileProcessingException {
         orders.clear();
 
-        try(BufferedReader bufferedReader = new BufferedReader(new FileReader(filePath));){
+        try(BufferedReader bufferedReader = new BufferedReader(new FileReader(filePath))){
             String nextLine = bufferedReader.readLine();
 
             Map<Long, List<OrderItem>> itemsGroupedByOrder = new HashMap<>();

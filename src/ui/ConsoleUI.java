@@ -3,7 +3,9 @@ package ui;
 import exception.Exceptions.FileProcessingException;
 import exception.RuntimeExceptions.BusinessException;
 import model.Order;
+import model.Product;
 import service.OrderService;
+import service.ProductService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,7 +22,9 @@ public abstract class ConsoleUI {
 
             String ordersCsvFilePath = "src/resources/orders.csv";
             String productsCsvFilePath = "src/resources/products.csv";
+
             OrderService orderService = new OrderService(ordersCsvFilePath, productsCsvFilePath);
+            ProductService productService = new ProductService(productsCsvFilePath);
 
 
             while (running) {
@@ -54,7 +58,11 @@ public abstract class ConsoleUI {
                         break;
                     }
                     case 2: {
-                        System.out.println("Listar produtos em estoque");
+                        List<Product> allProducts = productService.getAllProductsInStock();
+
+                        for(Product product : allProducts){
+                            System.out.println(product);
+                        }
                         break;
                     }
                     case 3: {

@@ -8,17 +8,32 @@ import java.io.BufferedReader;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class ProductRepository {
     Map<Long, Product> products = new HashMap<>();
+    private static ProductRepository instance;
 
     public ProductRepository() {
     }
 
+    public static ProductRepository getInstance(){
+        if(instance == null){
+            instance = new ProductRepository();
+        }
+
+        return instance;
+    }
+
     public Product findById(long id) {
         return products.get(id);
+    }
+
+    public List<Product> findAll() {
+        return new ArrayList<>(products.values());
     }
 
     public void loadFromCsv(String filePath) throws FileProcessingException {

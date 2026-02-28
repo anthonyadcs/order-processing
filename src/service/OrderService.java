@@ -28,10 +28,12 @@ public class OrderService {
             String productsCsvFilePath
     ) throws FileProcessingException {
         this.orderRepository = new OrderRepository();
-        this.productRepository = new ProductRepository();
+        this.productRepository = ProductRepository.getInstance();
 
         orderRepository.loadFromCsv(ordersCsvFilePath);
-        productRepository.loadFromCsv(productsCsvFilePath);
+        if(productRepository.findAll().isEmpty()){
+            productRepository.loadFromCsv(productsCsvFilePath);
+        }
     }
 
     public List<Order> processOrders() throws BusinessException {
